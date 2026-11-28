@@ -1,0 +1,32 @@
+# config/lab.example.yaml — șablon versionat al configului de lab (M0.5)
+#
+# Copiază-l în config/lab.yaml (ne-urmărit de git) și completează valorile REALE
+# ale lab-ului tău izolat:
+#     cp config/lab.example.yaml config/lab.yaml   # (pe PC: Copy-Item)
+#
+# config/lab.yaml este SURSA UNICĂ pentru IP-ul țintă permis (gard de siguranță, gap #7):
+# modulele de atac refuză orice țintă diferită de `lab.pi_ip`.
+
+schema_version: v1
+
+lab:
+  pi_ip: 192.168.50.10         # EXEMPLU — IP-ul Pi-ului victimă; pune valoarea reală în lab.yaml
+  subnet: 192.168.50.0/24      # rețeaua izolată (switch/hotspot dedicat, fără internet)
+  sensor_iface: eth0           # interfața pe care captează senzorul (pe Pi)
+
+# Porturile serviciilor victimă (din schema de ansamblu). nmap trebuie să le vadă deschise (M0.7).
+ports:
+  ssh: 22
+  http: 80
+  web_app: 8080                # Flask vulnerabil propriu (NU DVWA)
+  api: 5000                    # API-ul Aurora (Pi)
+  snmp: 161                    # UDP
+
+sensor:
+  window_seconds: 2            # fereastra tumbling W (feature_schema §2); se calibrează la M3
+
+ml:
+  sequence_len: 5              # K ferestre pentru LSTM (feature_schema §5b); se calibrează la M3
+  # Prag + histerezis pentru responder (gap #5). Valori PROVIZORII — calibrate la M3/M4.
+  threshold: 0.8               # probabilitatea minimă ca o fereastră să fie considerată „atac"
+  hysteresis_windows: 3        # N ferestre consecutive peste prag înainte de a declanșa răspunsul
