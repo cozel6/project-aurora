@@ -5,3 +5,4 @@ config/lab.yaml
 data/
 ml/models/*.joblib
 .DS_Store
+scripts/lab_net.ps1
