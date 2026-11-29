@@ -10,7 +10,7 @@
 schema_version: v1
 
 lab:
-  pi_ip: 192.168.50.10         # EXEMPLU — IP-ul Pi-ului victimă; pune valoarea reală în lab.yaml
+  pi_ip: 192.168.50.10         # EXEMPLU - IP-ul Pi-ului victimă; pune valoarea reală în lab.yaml
   subnet: 192.168.50.0/24      # rețeaua izolată (switch/hotspot dedicat, fără internet)
   sensor_iface: eth0           # interfața pe care captează senzorul (pe Pi)
 
@@ -23,10 +23,10 @@ ports:
   snmp: 161                    # UDP
 
 sensor:
-  window_seconds: 2            # fereastra tumbling W (feature_schema §2); se calibrează la M3
+  window_seconds: 2            # fereastra tumbling W (feature_schema 2); se calibrează la M3
 
 ml:
-  sequence_len: 5              # K ferestre pentru LSTM (feature_schema §5b); se calibrează la M3
-  # Prag + histerezis pentru responder (gap #5). Valori PROVIZORII — calibrate la M3/M4.
+  sequence_len: 5              # K ferestre pentru LSTM (feature_schema 5b); se calibrează la M3
+  # Prag + histerezis pentru responder (gap #5). Valori PROVIZORII - calibrate la M3/M4.
   threshold: 0.8               # probabilitatea minimă ca o fereastră să fie considerată „atac"
   hysteresis_windows: 3        # N ferestre consecutive peste prag înainte de a declanșa răspunsul

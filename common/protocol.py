@@ -4,7 +4,7 @@ def attack_session_msg(module, label, target_ip, ts_start, ts_end = None, scenar
     return{
         "v": PROTOCOL_VERSION,
         "type": "attack_session",
-        "module": module,  # "recon"/"dos"/"auth"/"web"/"spoofing
+        "module": module,  # "recon"/"dos"/"auth"/"web"/"spoofing"
         "true_label": label.name, # from common/labels.py
         "target_ip": target_ip,
         "ts_start": ts_start,

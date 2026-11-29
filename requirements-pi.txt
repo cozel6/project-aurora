@@ -1,0 +1,18 @@
+# requirements-pi.txt - Raspberry Pi 4 (2 GB) ONLY: victim + sensor + inference + response + API.
+# GOLDEN RULE: NO full TensorFlow / PyTorch here. The Pi runs inference only.
+# Keep it light so it loads fast and fits in 2 GB RAM.
+
+# --- MVP (M1-M2): the vertical thread, RF-only ---
+scapy          # sensor capture: sniff packets per flow/window (sensor/capture.py)
+scikit-learn   # load the RF .joblib and RUN inference (ml/inference.py)
+joblib         # deserialize the exported model file
+numpy          # feature vectors for inference
+PyYAML         # load config/lab.yaml (ports, thresholds, window)
+Flask          # Pi API on :5000 (api/server.py) + the own vulnerable web app on :8080
+
+# --- Later milestones (already decided; light enough to install now) ---
+psutil         # M3/M4: measure Pi RAM + latency
+gpiozero       # M4: red/green LED + buzzer indicator (response/indicator.py); Pi-only
+
+# --- M3 ONLY, conditional (keep commented until measured) ---
+# tflite-runtime   # LSTM inference on the Pi; add ONLY if psutil shows 2 GB fits it

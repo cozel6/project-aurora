@@ -4,11 +4,11 @@ from datetime import datetime
 
 def scan_ports(target, port_range):
     """
-    Scanează un interval de porturi pe un target IP dat.
+    Scan a range of ports on a given target IP.
 
     Args:
-        target (str): Adresa IP sau hostname de țintă (ex: "127.0.0.1").
-        port_range (tuple): Intervalul de porturi (start_port, end_port).
+        target (str): Target IP address or hostname (e.g. "127.0.0.1").
+        port_range (tuple): Port range (start_port, end_port).
     """
     print("-" * 50)
     print(f"Scanare inițiată pe țintă: {target}")
@@ -19,19 +19,19 @@ def scan_ports(target, port_range):
     open_ports = []
 
     for port in range(port_range[0], port_range[1] + 1):
-        # Creează un nou socket (TCP)
+        # Create a new socket (TCP)
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         
-        # Setează un timeout pentru a evita blocarea infinite în caz de port neaccesibil
+        # Set a timeout to avoid blocking forever on an unreachable port
         s.settimeout(1) 
 
-        # Încearcă să te conectezi la port
+        # Try to connect to the port
         result = s.connect_ex((target, port))
 
         if result == 0:
-            # Conexiunea a reușit, portul este deschis
+            # Connection succeeded, the port is open
             try:
-                # Încearcă să obții serviciul care rulează pe port (ex: http, ssh)
+                # Try to resolve the service running on the port (e.g. http, ssh)
                 service = socket.getservbyport(port, 'tcp')
             except OSError:
                 service = "unknown"
@@ -39,7 +39,7 @@ def scan_ports(target, port_range):
             print(f"[*] Port {port} este DESCHIS ({service})")
             open_ports.append(port)
         
-        s.close() # Închide socket-ul pentru următorul ciclu
+        s.close() # Close the socket for the next iteration
 
     end_time = datetime.now()
     duration = end_time - start_time
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     port_spec = sys.argv[2]
     
     try:
-        # Parsează intervalul de porturi
+        # Parse the port range
         start_str, end_str = port_spec.split('-')
         start_port = int(start_str)
         end_port = int(end_str)

@@ -1,0 +1,10 @@
+# ml/requirements-train.txt - PC/Mac only (model training: ml/train.py, ml/prepare.py).
+# The heavy stack lives here, never on the Pi. The Pi only loads the exported .joblib.
+
+scikit-learn   # Random Forest classifier (the MVP model) + training
+joblib         # serialize the trained model to ml/models/*.joblib
+numpy          # numeric arrays (feature matrix)
+pandas         # read CICIDS2017 CSVs, reorder columns to FEATURE_NAMES (prepare.py)
+
+# LSTM part (RF+LSTM hybrid) is trained here too, but added at M3 ONLY:
+#   tensorflow   # <- uncomment at M3; training only (the Pi will use TF Lite runtime)

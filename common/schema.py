@@ -15,14 +15,14 @@ FEATURE_NAMES = [
 ]
 
 def build_features(packets, window_seconds, distinct_dst_ports):
-    """Un flow (>= 1) aceeasi fereastra -> vector de len(FEATURE_NAMES) float in ordinea FEATURE_NAMES"""
+    """One flow (>= 1 packets) in the same window -> vector of len(FEATURE_NAMES) floats, in FEATURE_NAMES order."""
     protocol = packets[0]["protocol"]
     sizes = [p["size"] for p in packets]
     times = sorted(p["ts"] for p in packets)
 
     pkt_count = len(packets)
     byte_count = sum(sizes)
-    flow_duration = times[-1] - times[0] # 0.0 daca 1 pachet
+    flow_duration = times[-1] - times[0] # 0.0 if only 1 packet
 
     iats = [b - a for a, b in zip(times, times[1:])]
     iat_mean = mean(iats) if iats else 0.0

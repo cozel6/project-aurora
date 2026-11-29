@@ -1,0 +1,7 @@
+# attacker/requirements.txt - PC/Mac only (attack + dev). NOT installed on the Pi.
+# System tools are NOT listed here: install `nmap`, and on Linux `hydra`/`hping3`,
+# via the OS package manager or WSL2. On Windows, scapy also needs Npcap (installer).
+
+scapy # craft & sniff packets: SYN port scan (recon.py), floods(dos.py)
+requests # attacker -> PI API: POST the attack-session ground truth (protocol.py)
+PyYAML # load config/lab.yaml -> the single allowed target ip
