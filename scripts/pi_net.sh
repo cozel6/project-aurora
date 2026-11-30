@@ -12,6 +12,8 @@ case "$MODE" in
   on)
     sudo nmcli radio wifi on
     if [ "$#" -ge 3 ]; then
+      sudo nmcli device wifi rescan >/dev/null 2>&1 || true   # fara scan, nmcli nu stie key-mgmt
+      sleep 4
       sudo nmcli device wifi connect "$2" password "$3"
     fi
     sleep 3
