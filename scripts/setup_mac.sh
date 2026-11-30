@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # scripts/setup_mac.sh - one-time dev setup on macOS (attacker + ML training).
-# Run from the repo root:  bash scripts/setup_mac.sh
+# Runs from anywhere: jumps to the repo root first (.venv/requirements go there, not in scripts/).
 set -euo pipefail   # stop on first error / unset var / failed pipe
+
+cd "$(dirname "$0")/.."    # repo root, indiferent de unde pornesti scriptul
 
 # 1) System tools via Homebrew: Python 3.11 + nmap (recon + the M0.7 check).
 brew install python@3.11 nmap

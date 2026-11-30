@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # scripts/setup_pi.sh - one-time setup on the Raspberry Pi (victim + sensor + inference + API).
-# Run from the repo root:  bash scripts/setup_pi.sh
+# Runs from anywhere: jumps to the repo root first (.venv/requirements go there, not in scripts/).
 set -euo pipefail
+
+cd "$(dirname "$0")/.."    # repo root, indiferent de unde pornesti scriptul
 
 # 1) System tools: venv support + capture tools (nmap for checks, tshark for pcap).
 sudo apt update
