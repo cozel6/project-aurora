@@ -5,3 +5,4 @@
 scapy # craft & sniff packets: SYN port scan (recon.py), floods(dos.py)
 requests # attacker -> PI API: POST the attack-session ground truth (protocol.py)
 PyYAML # load config/lab.yaml -> the single allowed target ip
+paramiko       # SSH client for Python

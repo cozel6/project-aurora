@@ -3,7 +3,7 @@
 
 from common.labels import Label
 from common.schema import FEATURE_NAMES
-from ml.interface import predict, PORTSCAN_MIN_DISTINCT_PORTS
+from ml.inference import predict, PORTSCAN_MIN_DISTINCT_PORTS
 
 def _vec(distinct):
     v = [0.0] * len(FEATURE_NAMES)
