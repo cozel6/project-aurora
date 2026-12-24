@@ -13,7 +13,7 @@ DB = Path(__file__).resolve().parents[1] / "data" / "attack_sessions.db"
 MODULES = {
     "recon": (lambda t, lab: recon.scan(t, range(1, 1025)),            Label.PORTSCAN),
     "dos":   (lambda t, lab: dos.syn_flood(t, lab["ports"]["http"]),  Label.DDOS),
-    "auth":  (lambda t, lab: auth.ssh_brute(t, lab["ports"]["ssh"]),  Label.BRUTEFORCE),
+    "auth":  (lambda t, lab: auth.ssh_brute(t, lab["ports"]["ssh"], user=lab["lab"]["ssh_user"]),  Label.BRUTEFORCE),
     "web":   (lambda t, lab: web.run(t, lab["ports"]["web_app"]),     Label.WEB_ATTACK),
 }
 

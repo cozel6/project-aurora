@@ -10,6 +10,7 @@
 schema_version: v1
 
 lab:
+  ssh_user: user               # User example for lab
   pi_ip: 192.168.50.10         # EXEMPLU - IP-ul Pi-ului victimă; pune valoarea reală în lab.yaml
   subnet: 192.168.50.0/24      # rețeaua izolată (switch/hotspot dedicat, fără internet)
   sensor_iface: eth0           # interfața pe care captează senzorul (pe Pi)
